@@ -1,24 +1,14 @@
 workflows:
   android-workflow:
-    name: Android Workflow
+    name: Build APK
     max_build_duration: 120
     environment:
       android:
         ndk: 26.1.10909125
     scripts:
-      - name: Set up local.properties
-        script: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-      - name: Build Android App
+      - name: Build
         script: |
           chmod +x gradlew
           ./gradlew assembleDebug
     artifacts:
-      - build/outputs/apk/**/*.apk
-    publishing:
-      email:
-        recipients:
-          - user@example.com
-        notify:
-          success: true
-          failure: true
+      - build/outputs/apk/debug/*.apk
